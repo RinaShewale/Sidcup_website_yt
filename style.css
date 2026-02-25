@@ -1,0 +1,747 @@
+@font-face {
+    font-family: 'mon1';
+    src: url('./Montserrat-VariableFont_wght.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'mon2';
+    src: url('./Montserrat-VariableFont_wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    font-family: mon2;
+}
+
+*::selection {
+    color: #95C11E;
+}
+
+body::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    background-color: #95C11E;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: #fff;
+    border-radius: 20px;
+}
+
+/* #cursor{
+    width: 20px;
+    height: 20px;
+    background-color: #95C11E;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    transition: all 0.5s ease;
+    z-index: 999;
+}
+
+#cursor-blur{
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    filter: blur(80px);
+    z-index: 9;
+ transition: all 0.5s ease;
+} */
+
+#cursor {
+    height: 20px;
+    width: 20px;
+    background-color: #95c11e;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    transition: all linear 0.1s;
+}
+
+#cursor-blur {
+    height: 500px;
+    width: 500px;
+    background-color: rgba(150, 193, 30, 0.3);
+    border-radius: 50%;
+    position: fixed;
+    filter: blur(80px);
+    z-index: 9;
+    transition: all linear 0.1s;
+}
+
+#nav {
+    width: 100%;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    padding: 0 120px;
+    gap: 40px;
+    justify-content: flex-start;
+    position: fixed;
+    z-index: 999;
+}
+
+#nav img {
+    height: 75px;
+}
+
+#nav h4 {
+    font-size: 17px;
+    cursor: pointer;
+}
+#nav h1 {
+    display: none;
+}
+
+video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: fixed;
+    z-index: -1;
+}
+
+#main {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.37);
+}
+
+#page1 {
+
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 10;
+
+}
+
+
+#page1 h1 {
+    font-size: 120px;
+    font-weight: 800;
+    font-family: mon1;
+    position: relative;
+}
+
+#page1 h1::before {
+    content: "EAT. DRINK. PLAY";
+    position: absolute;
+    color: black;
+    top: -6px;
+    left: -6px;
+    -webkit-text-stroke: 2px #95C11E;
+    z-index: -1;
+}
+
+#page1 h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+#page1 p {
+    font-size: 20px;
+    font-weight: 500;
+    width: 22%;
+}
+
+#page1 #arrow {
+    height: 200px;
+    width: 200px;
+    background-color: transparent;
+    border: 2px solid #95C11E;
+    position: absolute;
+    left: -2%;
+    bottom: -2%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all ease 0.5s;
+}
+
+#arrow i {
+    font-size: 50px;
+    font-weight: 500;
+}
+
+#page1 #arrow:hover {
+    scale: 0.5;
+    background-color: #95C11E;
+}
+
+
+
+
+#page2 {
+    min-height: 90vh;
+    width: 100%;
+    z-index: 10;
+}
+
+#scroller {
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+#scroller::-webkit-scrollbar {
+    display: none;
+}
+
+#scroller-in {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll 20s linear infinite;
+}
+
+
+#scroller h4 {
+    font-size: 90px;
+    font-weight: 900;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    display: inline-block;
+    margin-right: 20px;
+    color: #000;
+    transition: all 0.5s linear;
+    -webkit-text-stroke: 2px #ffffff;
+}
+
+#scroller h4:hover {
+    color: #95C11E;
+    -webkit-text-stroke: 2px #95C11E;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+#about-us {
+    height: 40vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 50px;
+    position: relative;
+}
+
+#about-us img {
+    height: 200px;
+    width: 220px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+#about-us-in {
+    width: 40%;
+    text-align: center;
+    margin: 60px;
+}
+
+#about-us-in h3 {
+    font-size: 54px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+#about-us-in p {
+    font-size: 20px;
+    line-height: 26px;
+}
+
+#card-container {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    position: relative;
+    z-index: 10;
+}
+
+.card {
+    height: 80%;
+    width: 24%;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: all ease 0.5s;
+}
+
+#card1 {
+    background-image: url(https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-toptracer-1024x682.jpg?strip=all&lossy=1&sharp=1&ssl=1);
+}
+
+#card2 {
+    background-image: url(https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/hero-4-1024x1024.jpg?strip=all&lossy=1&sharp=1&ssl=1);
+
+}
+
+#card3 {
+    background-image: url(https://eiwgew27fhz.exactdn.com/wp-content/uploads/2023/02/home-lessons-1024x682.jpg?strip=all&lossy=1&sharp=1&ssl=1);
+}
+
+.overlay {
+    height: 100%;
+    width: 100%;
+    background-color: #95C11E;
+    padding-top: 160px;
+    padding: 30px;
+    border-radius: 20px;
+    transition: all ease 0.5s;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: end;
+    text-align: center;
+}
+
+.overlay h4 {
+    color: black;
+    font-size: 30px;
+    text-transform: uppercase;
+    font-weight: 900;
+    white-space: nowrap;
+    font-family: mon1;
+    margin-bottom: 20px;
+
+
+}
+
+.overlay p {
+    color: black;
+    font-size: 16px;
+
+}
+
+.card:hover .overlay {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: rotate3d(-0.9, 1, 0, 20deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+#green-div {
+    height: 30vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to left bottom, #95C11E, #5be321, #308d08);
+    margin-top: 30px;
+}
+
+#green-div h4 {
+    width: 45%;
+    line-height: 50px;
+    color: #000;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+#green-div img {
+    height: 100%;
+    object-fit: cover;
+    width: 14%;
+}
+
+#page3 {
+    height: 100vh;
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#page3>p {
+    font-size: 35px;
+    font-weight: 700;
+    width: 60%;
+    text-align: center;
+    line-height: 45px;
+}
+
+#page3 img {
+    position: absolute;
+    height: 60px;
+}
+
+#page3 #colon1 {
+    left: 15%;
+    top: 25%;
+}
+
+#page3 #colon2 {
+    right: 15%;
+    bottom: 25%;
+}
+
+#page4 {
+    height: 50vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    position: relative;
+}
+
+.elem {
+    height: 50%;
+    width: 26%;
+    overflow: hidden;
+    border-radius: 20px;
+    position: relative;
+}
+
+.elem h2 {
+    height: 100%;
+    width: 100%;
+    background-color: #95C11E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    position: absolute;
+    z-index: 10;
+    transition: all ease 0.5s;
+    scale: 1.1;
+}
+
+.elem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.elem:hover h2 {
+    color: #fff;
+    background-color: transparent;
+}
+
+.elem:hover img {
+    scale: 1;
+}
+
+#page4 h1 {
+    font-size: 90px;
+    position: absolute;
+    top: 4%;
+    font-weight: 900;
+    color: #000;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-text-stroke: 2px white;
+}
+
+#footer {
+    height: 40vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 150px;
+    padding: 0 100px;
+    background: linear-gradient(to left bottom, #95C11E, #5be321, #ACE022);
+}
+
+#footer>img {
+    position: absolute;
+    height: 100%;
+    left: 0;
+    z-index: 0;
+
+}
+
+#f1 img {
+    height: 100px;
+}
+
+#f1,
+#f2,
+#f3,
+f4 {
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+}
+
+#f2 h3 {
+    font-size: 30px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #000;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+
+
+#f4 h4 {
+    font-size: 18px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #000;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 20px;
+}
+
+@media (max-width: 768px) {
+    #nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        height: 80px;
+        gap: 17px;
+    }
+
+    #nav img {
+        height: 50px;
+    }
+
+   #nav h4{
+        display: none;
+    }
+
+     #nav h1{
+        display: block;  
+    font-size: 20px;
+    }
+
+    #page1 h1 {
+        font-size: 36px;
+    }
+
+    #page1 h2 {
+        font-size: 20px;
+    }
+
+    #page1 p {
+        width: 90%;
+        font-size: 16px;
+    }
+
+    #page1 #arrow {
+        display: none;
+    }
+
+    #page1 #arrow i {
+        font-size: 30px;
+    }
+
+    #card-container {
+        display: flex;
+        margin-top: 11rem;
+    }
+
+    .card {
+        width: 60%;
+        height: 190px;
+    }
+
+    .overlay h4 {
+        font-size: 11px;
+        text-transform: uppercase;
+        font-weight: 900;
+        white-space: nowrap;
+        font-family: mon1;
+        margin-bottom: 3px;
+    }
+
+
+    .overlay p {
+        font-size: 11px;
+
+    }
+
+    #about-us {
+        flex-direction: column;
+        padding: 0 20px;
+        gap: 20px;
+    }
+
+    #about-us img {
+        width: 80%;
+        height: auto;
+    }
+
+    #about-us-in {
+        width: 90%;
+        margin: 0;
+    }
+
+    #about-us-in h3 {
+        font-size: 36px;
+    }
+
+    #about-us-in p {
+        font-size: 16px;
+    }
+
+    #green-div {
+        display: flex;
+        height: auto;
+        padding: 20px 0;
+
+    }
+
+    #green-div h4 {
+        font-size: 20px;
+        width: 90%;
+    }
+
+    #green-div img {
+        width: 40%;
+        height: 20px;
+    }
+
+    #page3 p {
+        width: 70%;
+        font-size: 18px;
+        line-height: 30px;
+    }
+
+    #page3 #colon1 {
+        left: 4%;
+        top: 25%;
+    }
+
+    #page3 #colon2 {
+        right: 7%;
+        bottom: 25%;
+    }
+
+    #page4 {
+        flex-direction: column;
+        gap: 20px;
+        height: auto;
+    }
+
+    .elem {
+        width: 90%;
+        height: 200px;
+    }
+
+    #page4 h1 {
+        font-size: 34px;
+        white-space: nowrap;
+        margin-top: -70px;
+    }
+
+    #footer {
+
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        height: auto;
+        margin-top: 20px;
+    }
+
+    #footer>img {
+        height: 65px;
+    }
+
+    #f2 h3,
+    #f4 h4 {
+        font-size: 15px;
+    }
+}
+
+/* Extra small devices: phones in portrait */
+@media (max-width: 400px) {
+    #nav {
+      display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        height: 80px;
+        gap: 17px;
+    }
+
+    #nav img {
+        height: 50px;
+    }
+
+   #nav h4{
+        display: none;
+    }
+
+     #nav h1{
+         display: block;  
+    font-size: 20px;
+    }
+
+    #page1 h1 {
+        font-size: 36px;
+    }
+
+    #page1 h2 {
+        font-size: 16px;
+    }
+
+    #page1 p {
+        font-size: 14px;
+    }
+
+    #arrow {
+        height: 80px;
+        width: 80px;
+    }
+
+    #arrow i {
+        font-size: 20px;
+    }
+
+    .card {
+        width: 100%;
+        height: 180px;
+    }
+
+    #about-us img {
+        width: 100%;
+    }
+
+    #page4 h1 {
+        font-size: 30px;
+    }
+}
